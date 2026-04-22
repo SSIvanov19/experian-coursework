@@ -93,7 +93,7 @@ export function CaseForm({ onCreateCase }: CaseFormProps) {
           </label>
 
           <label className="space-y-1.5">
-            <span className="text-sm text-slate-600">Amount (GBP)</span>
+            <span className="text-sm text-slate-600">Amount (EUR)</span>
             <input
               required
               min={1}

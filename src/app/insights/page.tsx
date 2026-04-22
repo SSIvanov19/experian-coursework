@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 
-import { formatCompactNumber, formatCurrency } from "@/lib/helpers";
+import { formatCompactCurrency, formatCurrency } from "@/lib/helpers";
 import { getInsightsMetrics, useScamCases } from "@/lib/session-store";
 
 export default function InsightsPage() {
@@ -17,8 +17,7 @@ export default function InsightsPage() {
   return (
     <div className="space-y-6">
       <header className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <p className="text-xs uppercase tracking-[0.22em] text-slate-500">Jury demo analytics</p>
-        <h2 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">Demo Insights</h2>
+        <h2 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">Insights</h2>
         <p className="mt-3 max-w-3xl text-slate-600">
           Session-level perspective on scam volume, likely reimbursements, linked institutions, and risk
           concentration for rapid steering decisions.
@@ -58,7 +57,7 @@ export default function InsightsPage() {
                 <div className="mb-1 flex items-center justify-between text-sm text-slate-700">
                   <span>{item.type}</span>
                   <span>
-                    {item.count} case(s) | {formatCompactNumber(item.volume)} GBP
+                    {item.count} case(s) | {formatCompactCurrency(item.volume)}
                   </span>
                 </div>
                 <div className="h-2 overflow-hidden rounded-full bg-slate-200">

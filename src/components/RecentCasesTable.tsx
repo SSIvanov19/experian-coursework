@@ -95,45 +95,71 @@ export function RecentCasesTable({ cases }: RecentCasesTableProps) {
           No cases match the selected filters.
         </div>
       ) : (
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[880px] border-collapse text-left text-sm">
-            <thead>
-              <tr className="text-xs uppercase tracking-[0.12em] text-slate-500">
-                <th className="py-3 pr-3">Case</th>
-                <th className="py-3 pr-3">Type</th>
-                <th className="py-3 pr-3">Sending institution</th>
-                <th className="py-3 pr-3">Amount</th>
-                <th className="py-3 pr-3">Risk</th>
-                <th className="py-3 pr-3">Linked cases</th>
-                <th className="py-3 pr-3">Created</th>
-                <th className="py-3 pr-3" />
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.map((item) => (
-                <tr key={item.id} className="border-t border-slate-200 text-slate-900">
-                  <td className="py-3 pr-3 font-medium">{item.id}</td>
-                  <td className="py-3 pr-3 text-slate-600">{item.complaintType}</td>
-                  <td className="py-3 pr-3 text-slate-600">{item.sendingInstitution}</td>
-                  <td className="py-3 pr-3 font-medium text-rose-700">{formatCurrency(item.amount)}</td>
-                  <td className="py-3 pr-3">
-                    <RiskBadge band={item.riskBand} />
-                  </td>
-                  <td className="py-3 pr-3 text-slate-600">{item.relatedCaseCount}</td>
-                  <td className="py-3 pr-3 text-slate-500">{formatDateTime(item.createdAt)}</td>
-                  <td className="py-3 pr-3">
-                    <Link
-                      href={`/cases/${item.id}`}
-                      className="inline-flex rounded-md border border-slate-300 px-2.5 py-1.5 text-xs font-semibold text-blue-700 transition hover:border-blue-300 hover:bg-blue-50"
-                    >
-                      Open case
-                    </Link>
-                  </td>
+        <>
+          <div className="mt-4 space-y-3 lg:hidden">
+            {filtered.map((item) => (
+              <article key={item.id} className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-sm font-semibold text-slate-900">{item.id}</p>
+                  <RiskBadge band={item.riskBand} />
+                </div>
+                <p className="mt-1 text-sm text-slate-600">{item.complaintType}</p>
+                <p className="mt-2 text-sm text-slate-600">{item.sendingInstitution}</p>
+                <div className="mt-2 grid gap-1 text-sm">
+                  <p className="font-medium text-rose-700">{formatCurrency(item.amount)}</p>
+                  <p className="text-slate-500">Linked cases: {item.relatedCaseCount}</p>
+                  <p className="text-slate-500">{formatDateTime(item.createdAt)}</p>
+                </div>
+                <Link
+                  href={`/cases/${item.id}`}
+                  className="mt-3 inline-flex rounded-md border border-slate-300 px-2.5 py-1.5 text-xs font-semibold text-blue-700 transition hover:border-blue-300 hover:bg-blue-50"
+                >
+                  Open case
+                </Link>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-4 hidden overflow-x-auto lg:block">
+            <table className="w-full min-w-[860px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="text-xs uppercase tracking-[0.12em] text-slate-500">
+                  <th className="py-3 pr-3">Case</th>
+                  <th className="py-3 pr-3">Type</th>
+                  <th className="py-3 pr-3">Sending institution</th>
+                  <th className="py-3 pr-3">Amount</th>
+                  <th className="py-3 pr-3">Risk</th>
+                  <th className="py-3 pr-3">Linked cases</th>
+                  <th className="py-3 pr-3">Created</th>
+                  <th className="py-3 pr-3" />
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {filtered.map((item) => (
+                  <tr key={item.id} className="border-t border-slate-200 text-slate-900">
+                    <td className="py-3 pr-3 font-medium">{item.id}</td>
+                    <td className="py-3 pr-3 text-slate-600">{item.complaintType}</td>
+                    <td className="py-3 pr-3 text-slate-600">{item.sendingInstitution}</td>
+                    <td className="py-3 pr-3 font-medium text-rose-700">{formatCurrency(item.amount)}</td>
+                    <td className="py-3 pr-3">
+                      <RiskBadge band={item.riskBand} />
+                    </td>
+                    <td className="py-3 pr-3 text-slate-600">{item.relatedCaseCount}</td>
+                    <td className="py-3 pr-3 text-slate-500">{formatDateTime(item.createdAt)}</td>
+                    <td className="py-3 pr-3">
+                      <Link
+                        href={`/cases/${item.id}`}
+                        className="inline-flex rounded-md border border-slate-300 px-2.5 py-1.5 text-xs font-semibold text-blue-700 transition hover:border-blue-300 hover:bg-blue-50"
+                      >
+                        Open case
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
     </section>
   );

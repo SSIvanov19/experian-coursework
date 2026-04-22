@@ -76,7 +76,23 @@ export function LinkedEntities({ caseItem }: LinkedEntitiesProps) {
         Entity graph for rapid triage of account, identity, and channel overlaps.
       </p>
 
-      <div className="relative mt-5 h-[360px] overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+      <div className="mt-5 grid gap-2 md:hidden">
+        {nodes.map((node) => (
+          <article
+            key={node.id}
+            className={`rounded-xl border px-3 py-2 text-xs ${
+              node.center
+                ? "border-blue-200 bg-blue-50 text-blue-700"
+                : "border-slate-200 bg-slate-50 text-slate-700"
+            }`}
+          >
+            <p className="uppercase tracking-[0.1em] text-[10px] text-slate-500">{node.label}</p>
+            <p className="mt-1 break-words font-medium">{node.value}</p>
+          </article>
+        ))}
+      </div>
+
+      <div className="relative mt-5 hidden h-[360px] overflow-hidden rounded-xl border border-slate-200 bg-slate-50 md:block">
         <svg className="absolute inset-0 h-full w-full">
           {center
             ? nodes

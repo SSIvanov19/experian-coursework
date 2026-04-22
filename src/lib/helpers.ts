@@ -6,31 +6,33 @@ import {
   type ScamCaseDraft,
 } from "@/lib/types";
 
-const currencyFormatter = new Intl.NumberFormat("en-GB", {
+const currencyFormatter = new Intl.NumberFormat("bg-BG", {
   style: "currency",
-  currency: "GBP",
+  currency: "EUR",
   maximumFractionDigits: 0,
 });
 
-const compactNumberFormatter = new Intl.NumberFormat("en-GB", {
+const compactNumberFormatter = new Intl.NumberFormat("bg-BG", {
   notation: "compact",
   maximumFractionDigits: 1,
 });
 
-const monthLabels = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-];
+const compactCurrencyFormatter = new Intl.NumberFormat("bg-BG", {
+  style: "currency",
+  currency: "EUR",
+  notation: "compact",
+  maximumFractionDigits: 1,
+});
+
+const dateTimeFormatter = new Intl.DateTimeFormat("bg-BG", {
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: false,
+  timeZone: "UTC",
+});
 
 export function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
@@ -48,6 +50,10 @@ export function formatCompactNumber(value: number): string {
   return compactNumberFormatter.format(value);
 }
 
+export function formatCompactCurrency(value: number): string {
+  return compactCurrencyFormatter.format(value);
+}
+
 export function formatDateTime(value: string): string {
   const date = new Date(value);
 
@@ -55,13 +61,7 @@ export function formatDateTime(value: string): string {
     return value;
   }
 
-  const day = String(date.getUTCDate()).padStart(2, "0");
-  const month = monthLabels[date.getUTCMonth()];
-  const year = date.getUTCFullYear();
-  const hour = String(date.getUTCHours()).padStart(2, "0");
-  const minute = String(date.getUTCMinutes()).padStart(2, "0");
-
-  return `${day} ${month} ${year}, ${hour}:${minute} UTC`;
+  return dateTimeFormatter.format(date);
 }
 
 export function formatDateInputValue(value: Date): string {

@@ -22,21 +22,21 @@ export default function Home() {
     <div className="space-y-6">
       <header className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <p className="text-xs uppercase tracking-[0.24em] text-slate-500">Operations dashboard</p>
-        <h2 className="mt-2 text-4xl font-semibold tracking-tight text-slate-900">ScamShield Exchange</h2>
+        <h2 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">E.Fraud</h2>
         <p className="mt-3 max-w-3xl text-slate-600">
           Cross-institution scam intelligence and case coordination
         </p>
 
-        <div className="mt-5 flex flex-wrap gap-3">
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Link
             href="/cases/new"
-            className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700 transition hover:bg-blue-100"
+            className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-2 text-center text-sm font-semibold text-blue-700 transition hover:bg-blue-100 sm:w-auto"
           >
             Create New Case
           </Link>
           <Link
             href="/network"
-            className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-slate-400"
+            className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-center text-sm font-semibold text-slate-700 transition hover:border-slate-400 sm:w-auto"
           >
             Explore network
           </Link>
