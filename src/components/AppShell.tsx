@@ -40,7 +40,6 @@ export function AppShell({ children }: AppShellProps) {
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 py-3 sm:px-5 sm:py-4 lg:px-8">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="text-xs uppercase tracking-[0.24em] text-slate-500">Experian Prototype</p>
               <h1 className="text-2xl font-semibold tracking-tight text-slate-900">E.Fraud</h1>
             </div>
             <button
